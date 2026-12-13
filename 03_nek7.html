@@ -1,0 +1,98 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>NEK7 Association</title>
+<script src="JSmol.min.js"></script>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    text-align: center;
+    background: white;
+    margin: 10px;
+}
+h2 {color: #243746; font-size: 20px;}
+button {
+    padding: 9px 12px;
+    margin: 4px;
+    border: 1px solid #b8c5d1;
+    border-radius: 5px;
+    background: #f2f5f8;
+    cursor: pointer;
+}
+button:hover {background: #dce6f5;}
+#description {
+    padding: 12px;
+    background: #f5f7fa;
+    margin: 10px;
+    font-size: 14px;
+}
+</style>
+
+<script>
+var Info = {
+    width: "100%",
+    height: 400,
+    use: "HTML5",
+    j2sPath: "j2s",
+    color: "white",
+    script: "load nlrp3_nek7.cif; select all; spacefill off; wireframe off; cartoon on; color chain; zoom 90;"
+};
+
+function scene(file, commands, description) {
+    Jmol.script(viewer,
+        "spin off; load " + file + "; select all; spacefill off; wireframe off; cartoon off; label off; " + commands);
+    document.getElementById("description").textContent = description;
+}
+</script>
+</head>
+
+<body>
+
+<h2>III. NEK7 Association</h2>
+
+<script>
+Jmol.getApplet("viewer", Info);
+</script>
+
+<button onclick="scene(
+'nlrp3_nek7.cif',
+'select protein; cartoon on; color chain; center all; zoom 90;',
+'Overall structure of the NLRP3-NEK7 complex.'
+)">NEK7 Complex</button>
+
+<button onclick="scene(
+'nlrp3_active.cif',
+'select :A and protein; cartoon on; color blue; select :K and protein; cartoon on; color yellow; center (:A or :K); zoom 110;',
+'NLRP3 is shown in blue and the selected NEK7 chain in yellow.'
+)">NLRP3 and NEK7</button>
+
+<button onclick="scene(
+'nlrp3_active.cif',
+'select :A and protein; cartoon on; color gray; select :K and protein; cartoon on; color yellow; select within(4.0, :K) and :A and protein; wireframe 0.2; color blue; select within(4.0, :A) and :K and protein; wireframe 0.2; color orange; center (:A or :K); zoom 120;',
+'Candidate interacting atoms within 4 angstroms at the NLRP3-NEK7 interface.'
+)">Binding Interface</button>
+
+<button onclick="scene(
+'nlrp3_active.cif',
+'select :A and protein; cartoon on; color gray; select 650-1036:A; color blue; select :K and protein; cartoon on; color yellow; center (:A or :K); zoom 110;',
+'The LRR region of NLRP3 is highlighted relative to NEK7.'
+)">LRR-NEK7 Association</button>
+
+<div id="description">
+Explore the structural association between NLRP3 and NEK7.
+</div>
+
+<button onclick="Jmol.script(viewer,'spin on;')">Rotate</button>
+<button onclick="Jmol.script(viewer,'spin off;')">Stop Rotation</button>
+<button onclick="Jmol.script(viewer,'zoom 80;')">Reset Zoom</button>
+
+<p style="font-size:12px;color:#666;">
+Structural references: Sharif et al. (2019), PDB: 6NPY;
+Xiao et al. (2023), PDB: 8EJ4.
+</p>
+
+</body>
+</html>
