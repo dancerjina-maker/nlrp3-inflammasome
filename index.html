@@ -10,27 +10,49 @@
 <style>
 body {
     font-family: Arial, sans-serif;
-    text-align: center;
     background: white;
     margin: 15px;
+    text-align: center;
 }
+
+h2 {
+    color: #243746;
+}
+
+h3 {
+    color: #34495e;
+    font-size: 16px;
+    margin-bottom: 8px;
+}
+
 button {
-    padding: 10px 15px;
+    padding: 9px 13px;
     margin: 4px;
-    border: 1px solid #cccccc;
+    border: 1px solid #b8c5d1;
     border-radius: 5px;
-    background: #f2f4f7;
+    background: #f2f5f8;
+    color: #243746;
     cursor: pointer;
+    font-size: 13px;
 }
+
 button:hover {
     background: #dce6f5;
 }
+
+.section {
+    border-top: 1px solid #dddddd;
+    padding: 10px;
+}
+
+#description {
+    background: #f5f7fa;
+    padding: 12px;
+    margin: 10px;
+    border-radius: 5px;
+    font-size: 14px;
+}
 </style>
-</head>
-
-<body>
-
-<h2>NLRP3 Inflammasome</h2>
 
 <script>
 var Info = {
@@ -39,37 +61,38 @@ var Info = {
     use: "HTML5",
     j2sPath: "j2s",
     color: "white",
-    script: "load nlrp3_active.cif; select all; spacefill off; wireframe off; cartoon on; color chain;"
+    script: "load nlrp3_active.cif; select all; spacefill off; wireframe off; cartoon on; color chain; zoom 80;"
 };
 
+var base =
+    "select all; spacefill off; wireframe off; cartoon off; label off; select protein; cartoon on; color gray;";
+
+function runScene(file, commands, description) {
+    Jmol.script(viewer,
+        "spin off; load " + file + "; " +
+        base + commands
+    );
+    document.getElementById("description").textContent =
+        description;
+}
+</script>
+
+</head>
+
+<body>
+
+<h2>NLRP3 Inflammasome</h2>
+
+<script>
 Jmol.getApplet("viewer", Info);
 </script>
 
-<button onclick="Jmol.script(viewer,
-'select all; spacefill off; wireframe off; cartoon on; color chain; zoom 100;')">
-Overall Structure
-</button>
+<div id="description">
+Select a button below to explore the structural
+organization and biochemical functions of NLRP3.
+</div>
 
-<button onclick="Jmol.script(viewer,
-'select all; color gray; select 130-217:A; color cyan;')">
-FISNA Domain
-</button>
-
-<button onclick="Jmol.script(viewer,
-'select all; color gray; select 218-649:A; color orange;')">
-NACHT Domain
-</button>
-
-<button onclick="Jmol.script(viewer,
-'select all; color gray; select 650-1036:A; color blue;')">
-LRR Domain
-</button>
-
-<button onclick="Jmol.script(viewer,
-'select all; color gray; select :K; color yellow;')">
-NEK7
-</button>
-
+<div class="section">
 <button onclick="Jmol.script(viewer,'spin on;')">
 Rotate
 </button>
@@ -77,6 +100,274 @@ Rotate
 <button onclick="Jmol.script(viewer,'spin off;')">
 Stop Rotation
 </button>
+
+<button onclick="Jmol.script(viewer,'zoom 80;')">
+Reset Zoom
+</button>
+</div>
+
+
+<!-- SECTION I -->
+
+<div class="section">
+
+<h3>I. Structural Organization</h3>
+
+<button onclick="runScene(
+'nlrp3_active.cif',
+'select protein; color chain; zoom 80;',
+'Overall organization of the active NLRP3 complex.'
+)">
+Overall Structure
+</button>
+
+<button onclick="runScene(
+'nlrp3_active.cif',
+'select not :A; cartoon off; select :A; cartoon on; color gray; select 130-217:A; color cyan; center :A; zoom 110;',
+'The FISNA domain participates in NLRP3 activation and oligomerization.'
+)">
+FISNA Domain
+</button>
+
+<button onclick="runScene(
+'nlrp3_active.cif',
+'select not :A; cartoon off; select :A; cartoon on; color gray; select 218-649:A; color orange; center :A; zoom 110;',
+'The NACHT domain mediates nucleotide-dependent conformational changes.'
+)">
+NACHT Domain
+</button>
+
+<button onclick="runScene(
+'nlrp3_active.cif',
+'select not :A; cartoon off; select :A; cartoon on; color gray; select 650-1036:A; color blue; center :A; zoom 110;',
+'The leucine-rich repeat domain contributes to NLRP3 regulation and protein interactions.'
+)">
+LRR Domain
+</button>
+
+<button onclick="runScene(
+'nlrp3_active.cif',
+'select not :A; cartoon off; select :A; cartoon on; color gray; select 130-217:A; color cyan; select 218-371:A; color orange; select 372-433:A; color salmon; select 434-540:A; color green; select 541-649:A; color teal; select 650-1036:A; color blue; center :A; zoom 110;',
+'Color-coded structural domains of an NLRP3 protomer.'
+)">
+All Domains
+</button>
+
+</div>
+
+
+<!-- SECTION II -->
+
+<div class="section">
+
+<h3>II. Autoinhibition</h3>
+
+<button onclick="runScene(
+'nlrp3_inactive.cif',
+'select protein; color chain; zoom 80;',
+'Inactive NLRP3 oligomeric organization.'
+)">
+Inactive Cage
+</button>
+
+<button onclick="runScene(
+'nlrp3_inactive.cif',
+'select not (:A or :B); cartoon off; select :A or :B; cartoon on; color gray; select 650-1036:A; color blue; select 650-1036:B; color cyan; center (:A or :B); zoom 110;',
+'LRR domains of two selected NLRP3 protomers.'
+)">
+LRR Domains
+</button>
+
+<button onclick="runScene(
+'nlrp3_inactive.cif',
+'select protein; color gray; select ligand; wireframe 0.2; spacefill 20%; color cpk; zoom 100;',
+'Small molecules present in the inactive NLRP3 structure.'
+)">
+Bound Ligands
+</button>
+
+<button onclick="runScene(
+'nlrp3_inactive.cif',
+'select protein; color gray; select within(4.0, ligand) and protein; wireframe 0.15; color orange; select ligand; wireframe 0.2; spacefill 20%; color cpk; center ligand; zoom 150;',
+'Protein atoms located within 4 angstroms of bound ligands.'
+)">
+Ligand Binding Pocket
+</button>
+
+</div>
+
+
+<!-- SECTION III -->
+
+<div class="section">
+
+<h3>III. NEK7 Association</h3>
+
+<button onclick="runScene(
+'nlrp3_nek7.cif',
+'select protein; color chain; zoom 100;',
+'Structural organization of the NLRP3-NEK7 complex.'
+)">
+NEK7 Complex
+</button>
+
+<button onclick="runScene(
+'nlrp3_active.cif',
+'select not (:A or :K); cartoon off; select :A; cartoon on; color blue; select :K; cartoon on; color yellow; center (:A or :K); zoom 110;',
+'Selected NLRP3 and NEK7 chains within the active complex.'
+)">
+NLRP3 and NEK7
+</button>
+
+<button onclick="runScene(
+'nlrp3_active.cif',
+'select not (:A or :K); cartoon off; select :A; cartoon on; color gray; select :K; cartoon on; color yellow; select within(4.0, :K) and :A; wireframe 0.15; color blue; select within(4.0, :A) and :K; wireframe 0.15; color orange; center (:A or :K); zoom 120;',
+'Candidate interacting atoms at the NLRP3-NEK7 interface.'
+)">
+NEK7 Binding Interface
+</button>
+
+</div>
+
+
+<!-- SECTION IV -->
+
+<div class="section">
+
+<h3>IV. Nucleotide Binding</h3>
+
+<button onclick="runScene(
+'nlrp3_active.cif',
+'select not :A; cartoon off; select :A and protein; cartoon on; color gray; select 218-371:A; color orange; select [AGS] and within(5.0, :A and protein); wireframe 0.2; spacefill 20%; color cpk; center 218-371:A; zoom 180;',
+'The nucleotide-binding region of the NACHT domain.'
+)">
+Nucleotide Binding
+</button>
+
+<button onclick="runScene(
+'nlrp3_active.cif',
+'select not :A; cartoon off; select :A and protein; cartoon on; color gray; select within(4.0, [AGS]) and :A and protein; wireframe 0.2; color blue; select [AGS] and within(5.0, :A and protein); wireframe 0.2; spacefill 20%; color cpk; center 218-371:A; zoom 180;',
+'Candidate nucleotide-interacting protein atoms.'
+)">
+Binding Pocket
+</button>
+
+<button onclick="runScene(
+'nlrp3_active.cif',
+'select not :A; cartoon off; select :A; cartoon on; color gray; select 226-234:A; color blue; wireframe 0.2; select 232:A; color magenta; select 232:A and *.CA; label %n%r; center 226-234:A; zoom 200;',
+'The selected Walker A region and Lys232.'
+)">
+Walker A Motif
+</button>
+
+<button onclick="runScene(
+'nlrp3_active.cif',
+'select not :A; cartoon off; select :A and protein; cartoon on; color gray; select [AGS] and within(5.0, :A and protein); wireframe 0.2; color cpk; select [MG] and within(5.0, :A and protein); spacefill 60%; color green; center 218-371:A; zoom 180;',
+'Visualization of magnesium ions if present near the selected NLRP3 chain.'
+)">
+Magnesium Coordination
+</button>
+
+</div>
+
+
+<!-- SECTION V -->
+
+<div class="section">
+
+<h3>V. NLRP3 Oligomerization</h3>
+
+<button onclick="runScene(
+'nlrp3_active.cif',
+'select protein; color chain; zoom 80;',
+'Overall oligomeric organization of active NLRP3.'
+)">
+Active Oligomer
+</button>
+
+<button onclick="runScene(
+'nlrp3_active.cif',
+'select :A or :B or :C or :D or :E; color blue; select :K or :L or :M or :N or :O; color yellow; zoom 80;',
+'Selected NLRP3 chains in blue and selected NEK7 chains in yellow.'
+)">
+NLRP3-NEK7 Organization
+</button>
+
+<button onclick="runScene(
+'nlrp3_active.cif',
+'select not (:A or :B); cartoon off; select :A; cartoon on; color gray; select :B; cartoon on; color cyan; select within(4.0, :B) and :A; wireframe 0.2; color orange; select within(4.0, :A) and :B; wireframe 0.2; color blue; center (:A or :B); zoom 120;',
+'Candidate intermolecular contacts between selected NLRP3 protomers.'
+)">
+Subunit Interface
+</button>
+
+<button onclick="runScene(
+'nlrp3_active.cif',
+'select not (:A or :B); cartoon off; select :A or :B; cartoon on; color gray; select 130-217:A; color cyan; select 130-217:B; color blue; center (130-217:A or 130-217:B); zoom 180;',
+'FISNA domains of two selected NLRP3 protomers.'
+)">
+FISNA Oligomerization
+</button>
+
+</div>
+
+
+<!-- SECTION VI -->
+
+<div class="section">
+
+<h3>VI. Conformational Changes</h3>
+
+<button onclick="runScene(
+'nlrp3_inactive.cif',
+'select not :A; cartoon off; select :A; cartoon on; color gray; select 434-540:A; color green; select 541-649:A; color teal; select 650-1036:A; color blue; center :A; zoom 110;',
+'Selected domains in the inactive NLRP3 conformation.'
+)">
+Inactive Conformation
+</button>
+
+<button onclick="runScene(
+'nlrp3_active.cif',
+'select not :A; cartoon off; select :A; cartoon on; color gray; select 434-540:A; color green; select 541-649:A; color teal; select 650-1036:A; color blue; center :A; zoom 110;',
+'Corresponding domains in the active NLRP3 conformation.'
+)">
+Active Conformation
+</button>
+
+</div>
+
+
+<!-- SECTION VII -->
+
+<div class="section">
+
+<h3>VII. ASC Filament Assembly</h3>
+
+<button onclick="runScene(
+'asc_filament.cif',
+'select protein; color chain; zoom 80;',
+'Overall architecture of the ASC pyrin-domain filament.'
+)">
+ASC Filament
+</button>
+
+<button onclick="runScene(
+'asc_filament.cif',
+'select not (:A or :B); cartoon off; select :A; cartoon on; color purple; select :B; cartoon on; color cyan; center (:A or :B); zoom 150;',
+'Two selected ASC pyrin-domain subunits.'
+)">
+ASC Subunits
+</button>
+
+<button onclick="runScene(
+'asc_filament.cif',
+'select not (:A or :B); cartoon off; select :A; cartoon on; color purple; select :B; cartoon on; color cyan; select within(4.0, :B) and :A; wireframe 0.2; color magenta; select within(4.0, :A) and :B; wireframe 0.2; color blue; center (:A or :B); zoom 180;',
+'Candidate intermolecular contacts between ASC pyrin domains.'
+)">
+ASC PYD Interface
+</button>
+
+</div>
 
 </body>
 </html>
