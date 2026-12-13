@@ -1,0 +1,82 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>NLRP3 Inflammasome</title>
+
+<script src="JSmol.min.js"></script>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    text-align: center;
+    background: white;
+    margin: 15px;
+}
+button {
+    padding: 10px 15px;
+    margin: 4px;
+    border: 1px solid #cccccc;
+    border-radius: 5px;
+    background: #f2f4f7;
+    cursor: pointer;
+}
+button:hover {
+    background: #dce6f5;
+}
+</style>
+</head>
+
+<body>
+
+<h2>NLRP3 Inflammasome</h2>
+
+<script>
+var Info = {
+    width: "100%",
+    height: 500,
+    use: "HTML5",
+    j2sPath: "j2s",
+    color: "white",
+    script: "load nlrp3_active.cif; select all; spacefill off; wireframe off; cartoon on; color chain;"
+};
+
+Jmol.getApplet("viewer", Info);
+</script>
+
+<button onclick="Jmol.script(viewer,
+'select all; spacefill off; wireframe off; cartoon on; color chain; zoom 100;')">
+Overall Structure
+</button>
+
+<button onclick="Jmol.script(viewer,
+'select all; color gray; select 130-217:A; color cyan;')">
+FISNA Domain
+</button>
+
+<button onclick="Jmol.script(viewer,
+'select all; color gray; select 218-649:A; color orange;')">
+NACHT Domain
+</button>
+
+<button onclick="Jmol.script(viewer,
+'select all; color gray; select 650-1036:A; color blue;')">
+LRR Domain
+</button>
+
+<button onclick="Jmol.script(viewer,
+'select all; color gray; select :K; color yellow;')">
+NEK7
+</button>
+
+<button onclick="Jmol.script(viewer,'spin on;')">
+Rotate
+</button>
+
+<button onclick="Jmol.script(viewer,'spin off;')">
+Stop Rotation
+</button>
+
+</body>
+</html>
