@@ -1,0 +1,103 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>NLRP3 Oligomerization</title>
+<script src="JSmol.min.js"></script>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    text-align: center;
+    background: white;
+    margin: 10px;
+}
+h2 {color: #243746; font-size: 20px;}
+button {
+    padding: 9px 12px;
+    margin: 4px;
+    border: 1px solid #b8c5d1;
+    border-radius: 5px;
+    background: #f2f5f8;
+    cursor: pointer;
+}
+button:hover {background: #dce6f5;}
+#description {
+    padding: 12px;
+    background: #f5f7fa;
+    margin: 10px;
+    font-size: 14px;
+}
+</style>
+
+<script>
+var Info = {
+    width: "100%",
+    height: 400,
+    use: "HTML5",
+    j2sPath: "j2s",
+    color: "white",
+    script: "load nlrp3_active.cif; select all; spacefill off; wireframe off; cartoon on; color chain; zoom 70;"
+};
+
+function scene(commands, description) {
+    Jmol.script(viewer,
+        "spin off; select all; spacefill off; wireframe off; cartoon off; label off; " + commands);
+    document.getElementById("description").textContent = description;
+}
+</script>
+</head>
+
+<body>
+
+<h2>V. NLRP3 Oligomerization</h2>
+
+<script>
+Jmol.getApplet("viewer", Info);
+</script>
+
+<button onclick="scene(
+'select protein; cartoon on; color chain; center all; zoom 70;',
+'Overall disc-shaped organization of the active inflammasome.'
+)">Active Disc</button>
+
+<button onclick="scene(
+'select protein; cartoon on; color gray; select :A or :B or :C or :D or :E; color blue; select :K or :L or :M or :N or :O; color yellow; center all; zoom 70;',
+'Selected NLRP3 chains in blue and selected NEK7 chains in yellow.'
+)">NLRP3-NEK7 Organization</button>
+
+<button onclick="scene(
+'select :A and protein; cartoon on; color gray; select :B and protein; cartoon on; color cyan; center (:A or :B); zoom 110;',
+'Two selected NLRP3 protomers within the active assembly.'
+)">NLRP3 Protomers</button>
+
+<button onclick="scene(
+'select :A and protein; cartoon on; color gray; select :B and protein; cartoon on; color cyan; select within(4.0, :B) and :A and protein; wireframe 0.2; color orange; select within(4.0, :A) and :B and protein; wireframe 0.2; color blue; center (:A or :B); zoom 120;',
+'Candidate intermolecular contacts between selected protomers.'
+)">Subunit Interface</button>
+
+<button onclick="scene(
+'select protein; cartoon on; color gray; select 130-217 and (:A or :B or :C or :D or :E); color cyan; center all; zoom 80;',
+'Selected FISNA regions within the active oligomer.'
+)">FISNA Organization</button>
+
+<button onclick="scene(
+'select (:A or :B) and protein; cartoon on; color gray; select 130-217:A; color cyan; select 130-217:B; color blue; center (130-217:A or 130-217:B); zoom 180;',
+'FISNA regions of two selected NLRP3 protomers.'
+)">FISNA Oligomerization</button>
+
+<div id="description">
+Explore the intermolecular organization of the active NLRP3 inflammasome.
+</div>
+
+<button onclick="Jmol.script(viewer,'spin on;')">Rotate</button>
+<button onclick="Jmol.script(viewer,'spin off;')">Stop Rotation</button>
+<button onclick="Jmol.script(viewer,'zoom 80;')">Reset Zoom</button>
+
+<p style="font-size:12px;color:#666;">
+Structural reference: Xiao et al. (2023), Nature. PDB: 8EJ4.
+</p>
+
+</body>
+</html>
