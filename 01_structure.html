@@ -1,0 +1,103 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>NLRP3 Structural Organization</title>
+<script src="JSmol.min.js"></script>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    text-align: center;
+    background: white;
+    margin: 10px;
+}
+h2 {color: #243746; font-size: 20px;}
+button {
+    padding: 9px 12px;
+    margin: 4px;
+    border: 1px solid #b8c5d1;
+    border-radius: 5px;
+    background: #f2f5f8;
+    cursor: pointer;
+}
+button:hover {background: #dce6f5;}
+#description {
+    padding: 12px;
+    background: #f5f7fa;
+    margin: 10px;
+    font-size: 14px;
+}
+</style>
+
+<script>
+var Info = {
+    width: "100%",
+    height: 400,
+    use: "HTML5",
+    j2sPath: "j2s",
+    color: "white",
+    script: "load nlrp3_active.cif; select all; spacefill off; wireframe off; cartoon on; color chain; zoom 70;"
+};
+
+function scene(commands, description) {
+    Jmol.script(viewer,
+        "spin off; select all; spacefill off; wireframe off; cartoon off; label off; " + commands);
+    document.getElementById("description").textContent = description;
+}
+</script>
+</head>
+
+<body>
+
+<h2>I. Structural Organization</h2>
+
+<script>
+Jmol.getApplet("viewer", Info);
+</script>
+
+<button onclick="scene(
+'select protein; cartoon on; color chain; center all; zoom 70;',
+'Overall structural organization of the active NLRP3 inflammasome.'
+)">Overall Structure</button>
+
+<button onclick="scene(
+'select :A and protein; cartoon on; color gray; center :A; zoom 110;',
+'A single NLRP3 protomer.'
+)">Single Protomer</button>
+
+<button onclick="scene(
+'select :A and protein; cartoon on; color gray; select 130-217:A; color cyan; center :A; zoom 110;',
+'The FISNA region contributes to conformational stabilization and oligomerization.'
+)">FISNA Domain</button>
+
+<button onclick="scene(
+'select :A and protein; cartoon on; color gray; select 218-649:A; color orange; center :A; zoom 110;',
+'The NACHT domain mediates nucleotide-dependent conformational changes.'
+)">NACHT Domain</button>
+
+<button onclick="scene(
+'select :A and protein; cartoon on; color gray; select 650-1036:A; color blue; center :A; zoom 110;',
+'The leucine-rich repeat region contributes to regulation and protein association.'
+)">LRR Domain</button>
+
+<button onclick="scene(
+'select :A and protein; cartoon on; color gray; select 130-217:A; color cyan; select 218-371:A; color orange; select 372-433:A; color salmon; select 434-540:A; color green; select 541-649:A; color teal; select 650-1036:A; color blue; center :A; zoom 110;',
+'Color-coded structural regions of NLRP3.'
+)">All Domains</button>
+
+<div id="description">
+Select a button to explore the structural organization of NLRP3.
+</div>
+
+<button onclick="Jmol.script(viewer,'spin on;')">Rotate</button>
+<button onclick="Jmol.script(viewer,'spin off;')">Stop Rotation</button>
+<button onclick="Jmol.script(viewer,'zoom 80;')">Reset Zoom</button>
+
+<p style="font-size:12px;color:#666;">
+Structural reference: Xiao et al. (2023), Nature. PDB: 8EJ4.
+</p>
+
+</body>
+</html>
