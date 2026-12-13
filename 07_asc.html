@@ -1,0 +1,98 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>ASC Filament Assembly</title>
+<script src="JSmol.min.js"></script>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    text-align: center;
+    background: white;
+    margin: 10px;
+}
+h2 {color: #243746; font-size: 20px;}
+button {
+    padding: 9px 12px;
+    margin: 4px;
+    border: 1px solid #b8c5d1;
+    border-radius: 5px;
+    background: #f2f5f8;
+    cursor: pointer;
+}
+button:hover {background: #dce6f5;}
+#description {
+    padding: 12px;
+    background: #f5f7fa;
+    margin: 10px;
+    font-size: 14px;
+}
+</style>
+
+<script>
+var Info = {
+    width: "100%",
+    height: 400,
+    use: "HTML5",
+    j2sPath: "j2s",
+    color: "white",
+    script: "load asc_filament.cif; select all; spacefill off; wireframe off; cartoon on; color chain; zoom 80;"
+};
+
+function scene(commands, description) {
+    Jmol.script(viewer,
+        "spin off; select all; spacefill off; wireframe off; cartoon off; label off; " + commands);
+    document.getElementById("description").textContent = description;
+}
+</script>
+</head>
+
+<body>
+
+<h2>VII. ASC Filament Assembly</h2>
+
+<script>
+Jmol.getApplet("viewer", Info);
+</script>
+
+<button onclick="scene(
+'select protein; cartoon on; color chain; center all; zoom 80;',
+'Overall helical organization of the ASC pyrin-domain filament.'
+)">ASC Filament</button>
+
+<button onclick="scene(
+'select :A and protein; cartoon on; color purple; center :A; zoom 150;',
+'A single ASC pyrin-domain subunit.'
+)">Single ASC PYD</button>
+
+<button onclick="scene(
+'select :A and protein; cartoon on; color purple; select :B and protein; cartoon on; color cyan; center (:A or :B); zoom 150;',
+'Two selected ASC pyrin-domain subunits.'
+)">ASC Subunits</button>
+
+<button onclick="scene(
+'select :A and protein; cartoon on; color purple; select :B and protein; cartoon on; color cyan; select within(4.0, :B) and :A and protein; wireframe 0.2; color magenta; select within(4.0, :A) and :B and protein; wireframe 0.2; color blue; center (:A or :B); zoom 180;',
+'Candidate intermolecular contacts between selected ASC pyrin domains.'
+)">ASC PYD Interface</button>
+
+<button onclick="scene(
+'select protein; cartoon on; color chain; center all; zoom 100; spin on;',
+'Rotating view of the helical ASC filament.'
+)">Helical Organization</button>
+
+<div id="description">
+Explore ASC pyrin-domain polymerization and filament organization.
+</div>
+
+<button onclick="Jmol.script(viewer,'spin on;')">Rotate</button>
+<button onclick="Jmol.script(viewer,'spin off;')">Stop Rotation</button>
+<button onclick="Jmol.script(viewer,'zoom 80;')">Reset Zoom</button>
+
+<p style="font-size:12px;color:#666;">
+Structural reference: Lu et al. (2014), Cell. PDB: 3J63.
+</p>
+
+</body>
+</html>
