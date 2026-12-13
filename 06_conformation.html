@@ -1,0 +1,120 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>NLRP3 Conformational Changes</title>
+<script src="JSmol.min.js"></script>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    text-align: center;
+    background: white;
+    margin: 10px;
+}
+h2 {color: #243746; font-size: 20px;}
+button {
+    padding: 9px 12px;
+    margin: 4px;
+    border: 1px solid #b8c5d1;
+    border-radius: 5px;
+    background: #f2f5f8;
+    cursor: pointer;
+}
+button:hover {background: #dce6f5;}
+#description {
+    padding: 12px;
+    background: #f5f7fa;
+    margin: 10px;
+    font-size: 14px;
+}
+</style>
+
+<script>
+var Info = {
+    width: "100%",
+    height: 400,
+    use: "HTML5",
+    j2sPath: "j2s",
+    color: "white",
+    script: "load nlrp3_inactive.cif; select all; spacefill off; wireframe off; cartoon off; select :A and protein; cartoon on; color gray; select 218-371:A; color orange; select 372-433:A; color salmon; select 434-540:A; color green; select 541-649:A; color teal; select 650-1036:A; color blue; center :A; zoom 100;"
+};
+
+var domains =
+    "select :A and protein; cartoon on; color gray; " +
+    "select 130-217:A; color cyan; " +
+    "select 218-371:A; color orange; " +
+    "select 372-433:A; color salmon; " +
+    "select 434-540:A; color green; " +
+    "select 541-649:A; color teal; " +
+    "select 650-1036:A; color blue; " +
+    "center :A; zoom 100;";
+
+function scene(file, commands, description) {
+    Jmol.script(viewer,
+        "spin off; load " + file + "; select all; spacefill off; wireframe off; cartoon off; label off; " + commands);
+    document.getElementById("description").textContent = description;
+}
+</script>
+</head>
+
+<body>
+
+<h2>VI. Conformational Changes</h2>
+
+<script>
+Jmol.getApplet("viewer", Info);
+</script>
+
+<button onclick="scene(
+'nlrp3_inactive.cif',
+domains,
+'Domain organization of the inactive NLRP3 protomer.'
+)">Inactive Conformation</button>
+
+<button onclick="scene(
+'nlrp3_active.cif',
+domains,
+'Domain organization of the active NLRP3 protomer.'
+)">Active Conformation</button>
+
+<button onclick="scene(
+'nlrp3_inactive.cif',
+'select :A and protein; cartoon on; color gray; select 434-540:A; color green; select 541-649:A; color teal; select 650-1036:A; color blue; center :A; zoom 100;',
+'Selected WHD, HD2 and LRR regions in the inactive state.'
+)">Inactive Domain Arrangement</button>
+
+<button onclick="scene(
+'nlrp3_active.cif',
+'select :A and protein; cartoon on; color gray; select 434-540:A; color green; select 541-649:A; color teal; select 650-1036:A; color blue; center :A; zoom 100;',
+'Corresponding regions in the active state.'
+)">Active Domain Arrangement</button>
+
+<button onclick="scene(
+'nlrp3_inactive.cif',
+'select protein; cartoon on; color chain; center all; zoom 70;',
+'Inactive oligomeric assembly.'
+)">Inactive Assembly</button>
+
+<button onclick="scene(
+'nlrp3_active.cif',
+'select protein; cartoon on; color chain; center all; zoom 70;',
+'Active disc-shaped assembly.'
+)">Active Assembly</button>
+
+<div id="description">
+Switch between experimentally resolved inactive and active structural states.
+</div>
+
+<button onclick="Jmol.script(viewer,'spin on;')">Rotate</button>
+<button onclick="Jmol.script(viewer,'spin off;')">Stop Rotation</button>
+<button onclick="Jmol.script(viewer,'zoom 100;')">Reset Zoom</button>
+
+<p style="font-size:12px;color:#666;">
+Structural references: Hochheiser et al. (2022), PDB: 7PZC;
+Xiao et al. (2023), PDB: 8EJ4.
+</p>
+
+</body>
+</html>
